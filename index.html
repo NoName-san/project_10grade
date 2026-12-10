@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нейросети в помощь программисту: учимся эффективно</title>
+  <meta name="description" content="Сайт с рекомендациями по эффективному использованию нейросетей для изучения программирования. Правила, алгоритм, проверка промптов, чек-лист и обзор 8 нейросетевых инструментов.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+      background: #f8fafc;
+    }
+    /* ===== Навигация ===== */
+    header {
+      position: sticky; top: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e5e7eb;
+      z-index: 100;
+    }
+    nav {
+      max-width: 1150px; margin: 0 auto;
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .logo { font-weight: 700; font-size: 1.1rem; color: #2563eb; text-decoration: none; }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #4b5563; text-decoration: none;
+      font-size: 0.93rem; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #2563eb; }
+
+    /* ===== Общие секции ===== */
+    section { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+    section h2 {
+      font-size: 1.9rem; margin-bottom: 10px; color: #111827;
+    }
+    section h2::after {
+      content: ""; display: block;
+      width: 60px; height: 4px;
+      background: #2563eb; margin-top: 10px; border-radius: 2px;
+    }
+    section > p.intro {
+      color: #6b7280; font-size: 1.05rem;
+      margin-bottom: 32px; max-width: 750px;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+      color: #fff; text-align: center; padding: 90px 20px 100px;
+    }
+    .hero h1 { font-size: 2.4rem; margin-bottom: 18px; line-height: 1.25; }
+    .hero .subtitle {
+      font-size: 1.15rem; opacity: 0.9;
+      max-width: 700px; margin: 0 auto 20px;
+    }
+    .hero .hello {
+      max-width: 720px; margin: 0 auto 30px;
+      background: rgba(255,255,255,0.12);
+      padding: 20px 24px; border-radius: 14px;
+      text-align: left; font-size: 1rem;
+    }
+    .btn {
+      display: inline-block; background: #fff; color: #1e40af;
+      padding: 14px 30px; border-radius: 10px;
+      font-weight: 600; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    .hero-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; max-width: 900px; margin: 40px auto 0; text-align: left;
+    }
+    .hero-features div {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 16px 18px; border-radius: 12px; font-size: 0.95rem;
+    }
+    .hero-features strong { display: block; margin-bottom: 4px; font-size: 1rem; }
+
+    /* ===== Правила ===== */
+    .rule {
+      background: #fff; border-radius: 14px;
+      padding: 24px 28px; margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border-left: 5px solid #2563eb;
+    }
+    .rule h3 { font-size: 1.15rem; color: #1e40af; margin-bottom: 14px; }
+    .example { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 640px) { .example { grid-template-columns: 1fr; } }
+    .example div { padding: 12px 16px; border-radius: 10px; font-size: 0.93rem; }
+    .wrong { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .right { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .example .label {
+      display: block; font-weight: 700; margin-bottom: 6px;
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .why {
+      font-size: 0.94rem; color: #4b5563;
+      background: #f1f5f9; padding: 10px 14px; border-radius: 8px;
+    }
+    .why strong { color: #1e40af; }
+
+    /* ===== Алгоритм ===== */
+    .step {
+      background: #fff; border-radius: 12px;
+      padding: 18px 22px; margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .step-number {
+      flex-shrink: 0; width: 36px; height: 36px;
+      background: #2563eb; color: #fff; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem;
+    }
+    .step h4 { margin-bottom: 4px; color: #111827; font-size: 1.05rem; }
+    .step p { font-size: 0.95rem; color: #4b5563; }
+    .example-block {
+      background: #eff6ff; border-radius: 12px;
+      padding: 20px 24px; margin-top: 20px; border: 1px solid #bfdbfe;
+    }
+    .example-block h4 { color: #1e40af; margin-bottom: 10px; }
+    .example-block p { margin-bottom: 8px; font-size: 0.95rem; }
+
+    /* ===== Проверка промпта ===== */
+    .prompt-tool {
+      background: #fff; border-radius: 16px;
+      padding: 30px; box-shadow: 0 4px 20px rgba(37,99,235,0.08);
+      border: 1px solid #dbeafe;
+    }
+    .prompt-tool textarea {
+      width: 100%; min-height: 110px; padding: 14px 16px;
+      border: 2px solid #e5e7eb; border-radius: 10px;
+      font-family: inherit; font-size: 1rem; resize: vertical;
+      transition: border-color 0.2s;
+    }
+    .prompt-tool textarea:focus {
+      outline: none; border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
+    .prompt-tool .controls {
+      display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #2563eb; color: #fff;
+      padding: 12px 26px; border: none; border-radius: 10px;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary {
+      background: #f1f5f9; color: #475569;
+      padding: 12px 22px; border: none; border-radius: 10px;
+      font-size: 1rem; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .prompt-result {
+      margin-top: 24px; border-radius: 14px;
+      padding: 22px 26px; display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    .prompt-result.show { display: block; }
+    .prompt-result.good { background: #ecfdf5; border: 1px solid #a7f3d0; }
+    .prompt-result.ok   { background: #fef3c7; border: 1px solid #fde68a; }
+    .prompt-result.bad  { background: #fef2f2; border: 1px solid #fecaca; }
+
+    .verdict-row {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .verdict-icon {
+      width: 46px; height: 46px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; flex-shrink: 0;
+    }
+    .prompt-result.good .verdict-icon { background: #d1fae5; }
+    .prompt-result.ok .verdict-icon   { background: #fef3c7; }
+    .prompt-result.bad .verdict-icon  { background: #fee2e2; }
+    .verdict-title { font-size: 1.15rem; font-weight: 700; }
+    .prompt-result.good .verdict-title { color: #065f46; }
+    .prompt-result.ok .verdict-title   { color: #92400e; }
+    .prompt-result.bad .verdict-title  { color: #991b1b; }
+
+    .score-bar {
+      height: 10px; background: rgba(0,0,0,0.08);
+      border-radius: 6px; overflow: hidden; margin-bottom: 16px;
+    }
+    .score-bar-fill {
+      height: 100%; border-radius: 6px;
+      transition: width 0.5s ease;
+    }
+    .prompt-result.good .score-bar-fill { background: #10b981; }
+    .prompt-result.ok .score-bar-fill   { background: #f59e0b; }
+    .prompt-result.bad .score-bar-fill  { background: #ef4444; }
+
+    .reasons { list-style: none; }
+    .reasons li {
+      padding: 8px 0; font-size: 0.95rem;
+      display: flex; gap: 10px; align-items: flex-start;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .reasons li:last-child { border-bottom: none; }
+    .reasons .ico { flex-shrink: 0; font-size: 1.05rem; }
+
+    .example-prompts {
+      margin-top: 18px; padding-top: 16px;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .example-prompts p { font-size: 0.9rem; color: #64748b; margin-bottom: 8px; }
+    .example-prompts button {
+      background: #f1f5f9; border: none; padding: 7px 12px;
+      border-radius: 8px; font-size: 0.85rem; color: #475569;
+      cursor: pointer; margin: 3px 4px 3px 0; transition: background 0.2s;
+    }
+    .example-prompts button:hover { background: #dbeafe; color: #1e40af; }
+
+    /* ===== Чек-лист ===== */
+    .checklist {
+      background: #fff; border-radius: 14px;
+      padding: 26px 28px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .checklist label {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid #f1f5f9;
+      cursor: pointer; font-size: 1rem;
+    }
+    .checklist label:last-child { border-bottom: none; }
+    .checklist input[type="checkbox"] {
+      margin-top: 4px; width: 20px; height: 20px;
+      accent-color: #2563eb; cursor: pointer; flex-shrink: 0;
+    }
+    .checklist input:checked + span { color: #059669; }
+    .checklist-result {
+      margin-top: 18px; padding: 14px 18px;
+      border-radius: 10px; font-weight: 600;
+      text-align: center; display: none;
+    }
+    .checklist-result.good { background: #ecfdf5; color: #065f46; display: block; }
+    .checklist-result.warn { background: #fef3c7; color: #92400e; display: block; }
+
+    /* ===== Ссылки ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #fff; border-radius: 14px;
+      padding: 22px 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border-top: 4px solid #2563eb;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(37,99,235,0.15); }
+    .card h3 { font-size: 1.15rem; margin-bottom: 10px; color: #1e40af; }
+    .card p { font-size: 0.93rem; color: #4b5563; margin-bottom: 6px; }
+    .card .tag {
+      display: inline-block; font-size: 0.75rem;
+      padding: 2px 8px; border-radius: 6px;
+      background: #dbeafe; color: #1e40af;
+      margin-bottom: 10px; font-weight: 600;
+    }
+    .card a {
+      color: #2563eb; text-decoration: none;
+      font-weight: 600; font-size: 0.93rem;
+    }
+    .card a:hover { text-decoration: underline; }
+
+    /* ===== Об авторе ===== */
+    .about {
+      background: #fff; border-radius: 14px;
+      padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      display: flex; gap: 26px; align-items: center; flex-wrap: wrap;
+    }
+    .avatar {
+      width: 110px; height: 110px; border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 2.4rem; font-weight: 700; flex-shrink: 0;
+    }
+    .about-text { flex: 1; min-width: 240px; }
+    .about-text p { margin-bottom: 8px; font-size: 0.97rem; color: #374151; }
+    .about-text .meta { font-size: 0.88rem; color: #6b7280; }
+    .about-text .github-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 10px; padding: 8px 14px;
+      background: #f1f5f9; border-radius: 8px;
+      text-decoration: none; color: #1e40af;
+      font-weight: 600; font-size: 0.9rem; transition: background 0.2s;
+    }
+    .about-text .github-link:hover { background: #dbeafe; }
+
+    /* ===== Футер ===== */
+    footer {
+      background: #111827; color: #9ca3af;
+      text-align: center; padding: 30px 20px; font-size: 0.9rem;
+    }
+    footer a { color: #93c5fd; text-decoration: none; }
+    footer p + p { margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== НАВИГАЦИЯ ===== -->
+  <header>
+    <nav>
+      <a href="#home" class="logo">🧠 НейроПрог</a>
+      <div class="nav-links">
+        <a href="#rules">Правила</a>
+        <a href="#algorithm">Алгоритм</a>
+        <a href="#analyzer">Проверка промпта</a>
+        <a href="#checklist">Чек-лист</a>
+        <a href="#links">Ссылки</a>
+        <a href="#about">Об авторе</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== ГЛАВНАЯ ===== -->
+  <section class="hero" id="home" style="max-width:none; margin:0;">
+    <h1>Нейросети в помощь программисту:<br>учимся эффективно</h1>
+    <p class="subtitle">Как использовать искусственный интеллект для изучения программирования с пользой и без риска</p>
+    <div class="hello">
+      <p><strong>Привет!</strong> Меня зовут <em>[Ваше имя]</em>, я ученик 10 класса. Этот сайт создан в рамках моего индивидуального проекта. Здесь я собрал практические рекомендации, которые помогут тебе использовать нейросети (ChatGPT, GitHub Copilot, Codeium, Claude, Gemini, Replit, YandexGPT, GigaChat) для изучения программирования осознанно и эффективно.</p>
+      <p style="margin-top:10px;">Сайт размещён на <strong>GitHub Pages</strong> — его исходный код открыт, доступен в репозитории и может быть изучен или улучшен любым желающим.</p>
+    </div>
+    <a href="#rules" class="btn">Перейти к правилам →</a>
+
+    <div class="hero-features">
+      <div><strong>📋 Шесть правил</strong>Как задавать вопросы нейросети, чтобы учиться</div>
+      <div><strong>🧭 Алгоритм</strong>Пошаговая инструкция изучения новой темы</div>
+      <div><strong>🔍 Проверка промпта</strong>Узнай, хороший ли у тебя запрос к ИИ</div>
+      <div><strong>✅ Чек-лист</strong>Вопросы для самопроверки</div>
+    </div>
+  </section>
+
+  <!-- ===== ПРАВИЛА ===== -->
+  <section id="rules">
+    <h2>Шесть правил эффективного использования нейросетей</h2>
+    <p class="intro">Эти правила были сформулированы на основе анализа литературы и личного опыта работы с нейросетями. Следуй им — и нейросеть станет твоим помощником в учёбе, а не «шпаргалкой», которая мешает развиваться.</p>
+
+    <div class="rule">
+      <h3>Правило 1. Нейросеть — помощник, а не источник готовых ответов</h3>
+      <div class="example">
+        <div class="wrong"><span class="label">❌ Неправильно</span>«Напиши мне программу, которая сортирует список».</div>
+        <div class="right"><span class="label">✅ Правильно</span>«Объясни, как работает сортировка списка в Python. Приведи пример кода и разбери каждую строку».</div>
+      </div>
+      <p class="why"><strong>Почему:</strong> когда ты просишь готовый ответ, ты не учишься. Когда просишь объяснение — ты понимаешь, как работает код, и сможешь написать его сам.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Правило 2. Всегда проверяй и анализируй</h3>
+      <div class="example">
+        <div class="wrong"><span class="label">❌ Неправильно</span>Скопировать код из ответа нейросети и сразу вставить в свою программу.</div>
+        <div class="right"><span class="label">✅ Правильно</span>Запустить код, проверить на тестовых данных, попросить нейросеть объяснить каждую строку, задать уточняющие вопросы.</div>
+      </div>
+      <p class="why"><strong>Почему:</strong> нейросети могут ошибаться. Кроме того, если ты не понимаешь, как работает код, ты не сможешь его изменить или исправить.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Правило 3. Используй нейросеть для изучения новых тем</h3>
+      <div class="example">
+        <div class="wrong"><span class="label">❌ Неправильно</span>«Сделай мне домашнее задание по теме “Словари в Python”».</div>
+        <div class="right"><span class="label">✅ Правильно</span>«Составь план изучения темы “Словари в Python”. Объясни ключевые понятия. Дай 3 задачи с решениями для самопроверки».</div>
+      </div>
+      <p class="why"><strong>Почему:</strong> нейросеть может стать твоим личным репетитором. Она объяснит тему так, как тебе удобно, и предложит задачи для практики.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Правило 4. Развивай навыки отладки</h3>
+      <div class="example">
+        <div class="wrong"><span class="label">❌ Неправильно</span>«Исправь мою ошибку».</div>
+        <div class="right"><span class="label">✅ Правильно</span>«В моём коде возникает ошибка IndexError: list index out of range. Объясни, почему она возникает и как её исправить. Как избежать её в будущем?»</div>
+      </div>
+      <p class="why"><strong>Почему:</strong> умение находить и исправлять ошибки — один из самых важных навыков программиста. Нейросеть поможет тебе понять причину ошибки, а не просто «залатать» её.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Правило 5. Не злоупотребляй</h3>
+      <div class="example">
+        <div class="wrong"><span class="label">❌ Неправильно</span>Сразу обращаться к нейросети, как только возникла трудность.</div>
+        <div class="right"><span class="label">✅ Правильно</span>Сначала попробовать решить задачу самостоятельно в течение 15–20 минут. Если не получается — обратиться к нейросети за подсказкой.</div>
+      </div>
+      <p class="why"><strong>Почему:</strong> самостоятельное решение задач развивает мышление и уверенность в себе. Нейросеть должна помогать, а не заменять твою работу.</p>
+    </div>
+
+    <div class="rule">
+      <h3>Правило 6. Безопасность и этика</h3>
+      <div class="example">
+        <div class="wrong"><span class="label">❌ Неправильно</span>Передавать нейросети личные данные (адрес, телефон, пароли) или использовать её на контрольных работах.</div>
+        <div class="right"><span class="label">✅ Правильно</span>Использовать нейросеть только для учёбы и саморазвития. Помнить, что она может ошибаться, и окончательное решение принимать самому.</div>
+      </div>
+      <p class="why"><strong>Почему:</strong> безопасность в интернете — это важно. А академическая честность — это уважение к себе и своим знаниям.</p>
+    </div>
+  </section>
+
+  <!-- ===== АЛГОРИТМ ===== -->
+  <section id="algorithm" style="background:#eef2ff; max-width:none; padding:60px 20px;">
+    <div style="max-width:900px; margin:0 auto;">
+      <h2>Алгоритм работы с нейросетью при изучении новой темы</h2>
+      <p class="intro">Этот алгоритм поможет тебе шаг за шагом изучать новую тему по программированию с помощью нейросети. Следуй ему — и ты не просто получишь ответ, а действительно поймёшь материал.</p>
+
+      <div class="step"><div class="step-number">1</div><div><h4>Сформулируй цель</h4><p>Определи, что именно ты хочешь узнать. Например: «Я хочу понять, как работают функции в Python».</p></div></div>
+      <div class="step"><div class="step-number">2</div><div><h4>Задай вопрос нейросети</h4><p>Сформулируй вопрос так, чтобы нейросеть объяснила тему, а не просто дала готовый код. Пример: «Объясни, что такое функции в Python. Зачем они нужны? Приведи примеры».</p></div></div>
+      <div class="step"><div class="step-number">3</div><div><h4>Проанализируй ответ</h4><p>Прочитай объяснение. Если что-то непонятно — задай уточняющий вопрос. Например: «Что означает слово return в функции?».</p></div></div>
+      <div class="step"><div class="step-number">4</div><div><h4>Проверь код</h4><p>Если нейросеть дала пример кода — запусти его. Попробуй изменить код и посмотреть, что получится. Это поможет понять, как он работает.</p></div></div>
+      <div class="step"><div class="step-number">5</div><div><h4>Задай уточняющий вопрос</h4><p>Если что-то осталось непонятным, не стесняйся спрашивать. Нейросеть не устаёт от вопросов. Пример: «Почему в этом примере используется аргумент по умолчанию?».</p></div></div>
+      <div class="step"><div class="step-number">6</div><div><h4>Закрепи на практике</h4><p>Попроси нейросеть дать тебе задачу для самостоятельного решения. Реши её сам, а потом попроси нейросеть проверить твой код и объяснить ошибки, если они есть.</p></div></div>
+
+      <div class="example-block">
+        <h4>📘 Пример работы по алгоритму</h4>
+        <p><strong>Цель:</strong> изучить тему «Списки в Python».</p>
+        <p><strong>Запрос к нейросети:</strong> «Объясни, что такое списки в Python. Как их создавать? Какие операции с ними можно делать? Приведи примеры».</p>
+        <p><strong>Анализ ответа:</strong> нейросеть объяснила, что список — это упорядоченная коллекция элементов. Показала, как создать список, как добавлять и удалять элементы.</p>
+        <p><strong>Проверка кода:</strong> запустил примеры в онлайн-среде и убедился, что всё работает.</p>
+        <p><strong>Уточняющий вопрос:</strong> «Как найти индекс элемента в списке?»</p>
+        <p><strong>Практика:</strong> нейросеть предложила задачу: «Создай список из 5 чисел и найди сумму всех элементов». Решил сам, а затем попросил нейросеть проверить.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ПРОВЕРКА ПРОМПТА ===== -->
+  <section id="analyzer">
+    <h2>Проверка промпта: хороший ли твой запрос к ИИ?</h2>
+    <p class="intro">Введи промпт, который ты хочешь отправить нейросети, — и сайт оценит, насколько он эффективен для изучения программирования. Ты получишь оценку по 10-балльной шкале и советы, как улучшить запрос.</p>
+
+    <div class="prompt-tool">
+      <textarea id="promptInput" placeholder="Например: Напиши мне программу, которая сортирует список чисел..." maxlength="500"></textarea>
+      <div class="controls">
+        <button class="btn-primary" id="analyzeBtn">Проверить промпт</button>
+        <button class="btn-secondary" id="clearBtn">Очистить</button>
+      </div>
+
+      <div class="example-prompts">
+        <p>Примеры для проверки:</p>
+        <button data-fill="Напиши мне готовый код для сортировки списка">Напиши мне готовый код для сортировки списка</button>
+        <button data-fill="Объясни, как работает сортировка списка в Python, с примерами и разбором каждой строки">Объясни, как работает сортировка списка в Python...</button>
+        <button data-fill="Помоги с программированием">Помоги с программированием</button>
+        <button data-fill="Объясни, как ученику 10 класса, что такое рекурсия в Python. Приведи пример и контрпример">Объясни, как ученику 10 класса, что такое рекурсия...</button>
+      </div>
+
+      <div id="promptResult" class="prompt-result">
+        <div class="verdict-row">
+          <div class="verdict-icon" id="verdictIcon">🤔</div>
+          <div>
+            <div class="verdict-title" id="verdictTitle">Оценка промпта</div>
+            <div style="font-size:0.9rem; color:#4b5563;" id="verdictScore">— баллов из 10</div>
+          </div>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill" id="scoreBar" style="width:0%"></div></div>
+        <ul class="reasons" id="reasonsList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ЧЕК-ЛИСТ ===== -->
+  <section id="checklist" style="background:#eef2ff; max-width:none; padding:60px 20px;">
+    <div style="max-width:900px; margin:0 auto;">
+      <h2>Чек-лист самопроверки</h2>
+      <p class="intro">Ответь на эти вопросы, чтобы понять, правильно ли ты используешь нейросеть для изучения программирования.</p>
+
+      <div class="checklist" id="checklistBox">
+        <label><input type="checkbox" data-check><span>Я понимаю, как работает код, который я получил от нейросети</span></label>
+        <label><input type="checkbox" data-check><span>Я проверил решение на тестовых данных</span></label>
+        <label><input type="checkbox" data-check><span>Я задал уточняющие вопросы, если что-то было непонятно</span></label>
+        <label><input type="checkbox" data-check><span>Я попробовал сначала решить задачу самостоятельно</span></label>
+        <label><input type="checkbox" data-check><span>Я использую нейросеть для объяснения темы, а не для получения готового ответа</span></label>
+        <label><input type="checkbox" data-check><span>Я не передавал нейросети личные данные</span></label>
+        <label><input type="checkbox" data-check><span>Я не использую нейросеть на контрольных и экзаменах</span></label>
+        <div class="checklist-result" id="checkResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ССЫЛКИ ===== -->
+  <section id="links">
+    <h2>Полезные нейросетевые инструменты</h2>
+    <p class="intro">Восемь нейросетевых инструментов, которые можно использовать для изучения программирования. Все они имеют бесплатный доступ (с ограничениями) или бесплатны для школьников и студентов. Начинай с ChatGPT или GigaChat — они самые универсальные для изучения новых тем.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Чат-бот</span>
+        <h3>ChatGPT</h3>
+        <p>Генерация кода, объяснение ошибок и концепций, диалог с уточняющими вопросами.</p>
+        <p><em>Ограничения:</em> бесплатная версия имеет лимиты; может ошибаться.</p>
+        <a href="https://chat.openai.com" target="_blank" rel="noopener">Открыть →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Плагин для IDE</span>
+        <h3>GitHub Copilot</h3>
+        <p>Автодополнение кода в среде разработки, генерация функций по комментариям.</p>
+        <p><em>Ограничения:</em> требует интеграции в VS Code; бесплатен для студентов (GitHub Student Pack).</p>
+        <a href="https://github.com/features/copilot" target="_blank" rel="noopener">Открыть →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Плагин для IDE</span>
+        <h3>Codeium</h3>
+        <p>Бесплатное автодополнение кода, генерация по комментариям.</p>
+        <p><em>Ограничения:</em> не объясняет код, только предлагает варианты.</p>
+        <a href="https://codeium.com" target="_blank" rel="noopener">Открыть →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Онлайн-среда</span>
+        <h3>Replit (с ИИ)</h3>
+        <p>Онлайн-среда разработки с ИИ-помощником, который объясняет ошибки и помогает писать код.</p>
+        <p><em>Ограничения:</em> ограниченный функционал в бесплатной версии.</p>
+        <a href="https://replit.com" target="_blank" rel="noopener">Открыть →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Чат-бот</span>
+        <h3>Claude (Anthropic)</h3>
+        <p>Чат-бот с акцентом на безопасность и точность ответов. Хорошо справляется с объяснением сложных концепций.</p>
+        <p><em>Ограничения:</em> бесплатная версия с лимитами; может ошибаться.</p>
+        <a href="https://claude.ai" target="_blank" rel="noopener">Открыть →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Чат-бот</span>
+        <h3>Gemini (Google)</h3>
+        <p>Мультимодальная модель, работает с текстом, изображениями и кодом. Интегрирована в экосистему Google.</p>
+        <p><em>Ограничения:</em> для полного доступа нужен аккаунт Google.</p>
+        <a href="https://gemini.google.com" target="_blank" rel="noopener">Открыть →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Российский ИИ</span>
+        <h3>YandexGPT</h3>
+        <p>Российская языковая модель. Поддерживает русский язык, может объяснять темы по программированию.</p>
+        <p><em>Ограничения:</em> ограниченный доступ в бесплатной версии.</p>
+        <a href="https://ya.ru" target="_blank" rel="noopener">Открыть →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Российский ИИ</span>
+        <h3>GigaChat (Сбер)</h3>
+        <p>Российская нейросеть. Может использоваться для генерации и объяснения кода. Работает без VPN.</p>
+        <p><em>Ограничения:</em> может ошибаться, требует проверки.</p>
+        <a href="https://giga.chat" target="_blank" rel="noopener">Открыть →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ОБ АВТОРЕ ===== -->
+  <section id="about" style="background:#eef2ff; max-width:none; padding:60px 20px;">
+    <div style="max-width:900px; margin:0 auto;">
+      <h2>Об авторе проекта</h2>
+      <div class="about" style="margin-top:20px;">
+        <div class="avatar">И</div>
+        <div class="about-text">
+          <p><strong>Привет! Меня зовут [Ваше имя]</strong>, я ученик 10И класса МБОУ г. Иркутска лицей №3.</p>
+          <p>Этот сайт — продукт моего индивидуального проекта по информатике. Я изучаю программирование и активно использую нейросети для обучения. Сайт размещён на <strong>GitHub Pages</strong>, а его исходный код открыт в репозитории на GitHub.</p>
+          <p class="meta"><strong>Цель проекта:</strong> помочь школьникам использовать нейросети для изучения программирования осознанно и эффективно.</p>
+          <p class="meta"><strong>Руководитель проекта:</strong> [Ф.И.О. руководителя]</p>
+          <p class="meta"><strong>Год:</strong> 2025 · МБОУ г. Иркутска лицей №3</p>
+          <a href="https://github.com/ваш-логин/ваш-репозиторий" target="_blank" rel="noopener" class="github-link">📂 Открыть репозиторий на GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ФУТЕР ===== -->
+  <footer>
+    <p>© 2025 · Индивидуальный проект «Использование нейросетей для изучения программирования»</p>
+    <p>МБОУ г. Иркутска лицей №3 · Размещён на <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a> · <a href="#home">Наверх ↑</a></p>
+  </footer>
+
+  <script>
+    // ===== ЧЕК-ЛИСТ =====
+    const checkboxes = document.querySelectorAll('[data-check]');
+    const checkResult = document.getElementById('checkResult');
+    function updateChecklist() {
+      const total = checkboxes.length;
+      const checked = [...checkboxes].filter(c => c.checked).length;
+      checkResult.classList.remove('good', 'warn');
+      if (checked === 0) {
+        checkResult.textContent = '';
+        checkResult.style.display = 'none';
+        return;
+      }
+      if (checked === total) {
+        checkResult.textContent = '🎉 Отлично! Ты используешь нейросеть правильно!';
+        checkResult.classList.add('good');
+      } else {
+        checkResult.textContent = `Отмечено ${checked} из ${total}. Вернись к правилам и подумай, что можно улучшить.`;
+        checkResult.classList.add('warn');
+      }
+    }
+    checkboxes.forEach(c => c.addEventListener('change', updateChecklist));
+
+    // ===== АНАЛИЗ ПРОМПТА =====
+    const promptInput = document.getElementById('promptInput');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const promptResult = document.getElementById('promptResult');
+    const verdictIcon = document.getElementById('verdictIcon');
+    const verdictTitle = document.getElementById('verdictTitle');
+    const verdictScore = document.getElementById('verdictScore');
+    const scoreBar = document.getElementById('scoreBar');
+    const reasonsList = document.getElementById('reasonsList');
+
+    function analyzePrompt(text) {
+      const raw = text.trim();
+      const lower = raw.toLowerCase();
+      let score = 5;
+      const reasons = [];
+
+      // Слишком короткий
+      if (raw.length < 15) {
+        score -= 2;
+        reasons.push({type:'bad', text:'Слишком короткий запрос — добавь контекст: что именно и зачем ты хочешь узнать'});
+      }
+
+      // Признаки запроса готового ответа
+      const badPatterns = [
+        {re: /напиши\s+(мне\s+)?(готов|програм|код|функци|скрипт|решени)/i, text:'Запрос на получение готового кода, а не на понимание'},
+        {re: /сделай\s+(за\s+меня|мне|это)/i, text:'Просьба «сделать за меня» не способствует обучению'},
+        {re: /реши\s+(за\s+меня|мне|задачу|пример)/i, text:'Просьба «решить за меня» — прямой путь к списыванию'},
+        {re: /готов(ый|ое)\s+(код|решение|ответ|программ)/i, text:'Требование готового решения мешает понять материал'},
+        {re: /дай\s+(мне\s+)?(готов|ответ|код)/i, text:'Запрос готового ответа вместо объяснения'},
+      ];
+      let badHits = 0;
+      for (const p of badPatterns) {
+        if (p.re.test(raw)) { badHits++; reasons.push({type:'bad', text:p.text}); }
+      }
+      if (badHits > 0) score -= 2 * badHits;
+
+      // Признаки хорошего запроса
+      const goodPatterns = [
+        {re: /объясни/i, text:'Есть просьба объяснить — отличный признак учебного запроса'},
+        {re: /как\s+(это\s+)?работает/i, text:'Запрос «как работает» направлен на понимание'},
+        {re: /почему/i, text:'Вопрос «почему» развивает понимание причин'},
+        {re: /что\s+такое/i, text:'Вопрос «что такое» помогает разобраться в понятии'},
+        {re: /разбери/i, text:'Просьба разобрать — хороший учебный подход'},
+        {re: /пошагово/i, text:'Просьба объяснить пошагово делает ответ понятнее'},
+        {re: /с\s+пример/i, text:'Просьба привести пример улучшает понимание'},
+        {re: /покажи/i, text:'Просьба показать на примере — полезный приём'},
+        {re: /в\s+ч[её]м\s+разница/i, text:'Сравнение помогает понять различия'},
+        {re: /расскажи/i, text:'Просьба рассказать о теме — учебный запрос'},
+        {re: /помоги\s+понять/i, text:'Просьба помочь понять — правильная цель'},
+      ];
+      let goodHits = 0;
+      const usedGood = new Set();
+      for (const p of goodPatterns) {
+        if (p.re.test(raw) && !usedGood.has(p.text)) {
+          goodHits++;
+          usedGood.add(p.text);
+          reasons.push({type:'good', text:p.text});
+        }
+      }
+      if (goodHits > 0) score += Math.min(goodHits, 3) * 1.5;
+
+      // Вопросительный знак
+      if (/\?/.test(raw)) {
+        score += 1;
+        reasons.push({type:'good', text:'Запрос сформулирован как вопрос — это хорошо'});
+      }
+
+      // Конкретная тема / технология
+      const techTerms = /python|javascript|java\b|c\+\+|html|css|sql|kotlin|swift|функци|цикл|массив|список|словар|переменн|класс|алгоритм|библиотек|pandas|numpy|list|dict|for\b|while\b|if\b|else\b|рекурси|сортировк|строк|числ|тип данных/i;
+      if (techTerms.test(raw)) {
+        score += 1;
+        reasons.push({type:'good', text:'Указана конкретная тема или технология'});
+      } else {
+        reasons.push({type:'bad', text:'Не указана конкретная тема или язык — нейросети будет сложно дать полезный ответ'});
+        score -= 0.5;
+      }
+
+      // Слишком общие запросы
+      if (/^(как\s+программировать|научи\s+меня|помоги\s+с\s+программированием|расскажи\s+о\s+программировании)\b/i.test(lower)) {
+        score -= 1.5;
+        reasons.push({type:'bad', text:'Запрос слишком общий — уточни, что именно ты хочешь изучить'});
+      }
+
+      // Указание уровня (для кого объяснение)
+      if (/как\s+(ученику|новичку|школьнику|начинающему)|объясни\s+(просто|попроще|как\s+ребёнку)/i.test(lower)) {
+        score += 1;
+        reasons.push({type:'good', text:'Указан уровень объяснения — нейросеть подстроится под тебя'});
+      }
+
+      // Контекст: код приложен
+      if (/(ошибк|error|exception|traceback)/i.test(lower)) {
+        score += 1;
+        reasons.push({type:'good', text:'Упомянута ошибка — нейросеть сможет помочь с отладкой'});
+      }
+
+      // Ограничение оценки
+      score = Math.max(0, Math.min(10, Math.round(score * 10) / 10));
+
+      let verdict;
+      if (score >= 7) verdict = 'good';
+      else if (score >= 4) verdict = 'ok';
+      else verdict = 'bad';
+
+      return {score, verdict, reasons};
+    }
+
+    function renderResult(result) {
+      const {score, verdict, reasons} = result;
+
+      promptResult.classList.remove('good', 'ok', 'bad', 'show');
+      promptResult.classList.add(verdict, 'show');
+
+      if (verdict === 'good') {
+        verdictIcon.textContent = '✅';
+        verdictTitle.textContent = 'Отличный промпт!';
+      } else if (verdict === 'ok') {
+        verdictIcon.textContent = '🤔';
+        verdictTitle.textContent = 'Неплохо, но можно лучше';
+      } else {
+        verdictIcon.textContent = '❌';
+        verdictTitle.textContent = 'Слабый промпт';
+      }
+
+      verdictScore.textContent = `${score} из 10 баллов`;
+      scoreBar.style.width = `${score * 10}%`;
+
+      reasonsList.innerHTML = '';
+      if (reasons.length === 0) {
+        reasonsList.innerHTML = '<li><span class="ico">💡</span><span>Добавь в запрос контекст и уточни, что именно хочешь понять.</span></li>';
+        return;
+      }
+      reasons.forEach(r => {
+        const li = document.createElement('li');
+        const ico = r.type === 'good' ? '✅' : '⚠️';
+        li.innerHTML = `<span class="ico">${ico}</span><span>${r.text}</span>`;
+        reasonsList.appendChild(li);
+      });
+    }
+
+    analyzeBtn.addEventListener('click', () => {
+      const text = promptInput.value;
+      if (!text.trim()) {
+        promptResult.classList.remove('show');
+        return;
+      }
+      renderResult(analyzePrompt(text));
+      promptResult.scrollIntoView({behavior:'smooth', block:'nearest'});
+    });
+
+    clearBtn.addEventListener('click', () => {
+      promptInput.value = '';
+      promptResult.classList.remove('show');
+      promptInput.focus();
+    });
+
+    // Примеры промптов
+    document.querySelectorAll('.example-prompts button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        promptInput.value = btn.dataset.fill;
+        promptInput.focus();
+        renderResult(analyzePrompt(promptInput.value));
+      });
+    });
+  </script>
+
+</body>
+</html>
